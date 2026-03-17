@@ -1,0 +1,8 @@
+openai>=1.58.1
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.8.0
+selenium>=4.39.0
+beautifulsoup4>=4.12.3
+ddgs>=9.0.0
+qdrant-client>=1.12.0

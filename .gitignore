@@ -1,0 +1,8 @@
+.env
+env1/
+.python310/
+outputs/
+dist/
+tools/
+__pycache__/
+*.pyc
