@@ -1,7 +1,5 @@
 # Opinion Agent Ultimate
 
-这是按你新要求重构后的版本：
-
 - **Planner**：不是只做结构化提取，而是先做轻量背景摸底、关键词扩展、风险维度规划。
 - **Retriever**：双路检索，本地向量检索 + 在线搜索/抓取。
 - **Summarizer**：把证据压缩成可复用的主题摘要。
@@ -123,44 +121,3 @@ curl -X POST http://127.0.0.1:8000/analyze \
   -d '{"query":"星海咖啡 添加剂 风波","mock":true}'
 ```
 
-## 6. 技术替换建议
-
-### 你现在就能直接替换的部分
-
-- 默认直接用 `DDGSSearchProvider`
-- 进一步可换成 `SerpAPISearchProvider`
-- 把 `LocalHashVectorStore` 换成 `Qdrant`
-- 把规则主题簇换成 `BERTopic`
-- 把基础情绪词典换成 `cntext` / `PaddleNLP`
-- 把 burst 检测换成 `ruptures`
-
-## 7. 为什么这样拆
-
-因为你要的是“大项目”，不是一次性脚本。
-
-这个拆法的优点是：
-
-- **可替换**：搜索、抓取、向量库、分析模型都能换。
-- **可审计**：分析 skill 先给 raw metrics，再让 LLM解释。
-- **可扩展**：以后可以接 LangGraph、多 worker、任务队列。
-- **可控**：高风险的抓取逻辑和分析逻辑被拆成 skill/tool，不会跟业务逻辑糊在一起。
-
-## 8. 下一步升级路线
-
-1. 确认 `search_backend` 使用 `ddgs` 或 `serpapi`
-2. 把 `vector_store` 换成 `Qdrant`
-3. 在分析 skill 里加入：
-   - BERTopic
-   - cntext
-   - ruptures
-4. 用 LangGraph 重构 `pipeline.py` 为真正图执行
-5. 接入任务队列、缓存、告警、仪表盘
-
-## 9. GitHub 工具调研
-
-看这里：
-
-- `docs/github-tool-survey.md`
-- `docs/architecture.md`
-
-这两个文件是你后面做技术选型和写立项/方案书时最有用的部分。
